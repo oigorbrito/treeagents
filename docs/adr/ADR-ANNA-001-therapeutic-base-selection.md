@@ -4,7 +4,7 @@
 
 ## Document contract
 
-A **Anna** é o agente emocional/terapêutico do produto Atento.
+A **Anna** é a terapeuta conversacional do produto Atento. Seu papel-alvo não se limita a apoio emocional; esta definição de produto não constitui, por si só, evidência de eficácia clínica nem de equivalência a uma profissional humana.
 
 Esta ADR possui uma única responsabilidade: decidir, quando houver evidência suficiente, qual sistema funcional deve servir como base da Anna e qual modo de adoção minimiza o custo total de adaptação.
 
@@ -16,14 +16,39 @@ Ela não decide:
 - qual benchmark é canônico;
 - licenças/provenance, que continuam em `docs/third-party.md`.
 
-- **Status:** Reopened — `DECISION_RESET`
-- **Decision:** `NOT_SELECTED`
-- **Shortlist:** `NOT_SELECTED`
-- **Date:** 2026-09-29
+- **Status:** `SELECTED_FOR_ADAPTATION`; product qualification pending
+- **Decision:** PsychAgent is the selected technical base for the Anna adaptation
+- **Shortlist:** not applicable to this scoped selection
+- **Date:** 2026-10-26
 
 ## Runtime direction versus Anna therapeutic base
 
-The product owner selected NanoClaw as the **shared operational runtime reference** for the Atento agent groups. This ADR remains `ANNA_BASE = NOT_SELECTED`: NanoClaw's runtime selection does not establish it as a therapeutic/functional base for Anna. Anna uses an isolated role group on the common runtime if and when implemented; her therapeutic behavior and safety remain Anna-specific and require a separate base decision and evaluation. Production eligibility remains blocked by the system gate.
+The product owner selected NanoClaw as the **shared operational runtime reference** for the Atento agent groups. This ADR separately selects PsychAgent as Anna's technical adaptation base; NanoClaw is not her therapeutic base. Anna is intended to use an isolated role group on the common runtime if and when implemented. Product qualification and production eligibility remain blocked by their respective gates.
+
+## Decision — selected technical base for Anna adaptation (2026-10-26)
+
+**Decision:** use **PsychAgent** as the technical base to adapt for Anna. OpenCouch remains a reserve comparator; TherapistGPT is not selected.
+
+The selection criterion is maximum existing, working therapeutic capability, followed by hardening the remaining gaps. This is a real decision about the adaptation base, not a claim that the system is already qualified or ready for users:
+
+```text
+ANNA_ADAPTATION_BASE = PsychAgent
+UPSTREAM_PIN = 469f45ef468b968b3fccd1936d7e6a0a574e4c5c
+ADOPTION_MODE_NOW = EXTERNAL_RESEARCH_CLONE
+PRODUCT_QUALIFICATION = PENDING
+CODE_COPY_INTO_ATENTO = BLOCKED_PENDING_TERMS_REVIEW
+PRODUCTION_PROMOTION = NOT_AUTHORIZED
+```
+
+**Selection heuristic:** prioritize the candidate that already provides the most complete, working end-to-end therapeutic capability at a pinned revision, then adapt and harden the remaining gaps. Hardening work is expected and is not by itself a reason to reject a functional chassis; its actual scope and cost must be measured. This does not lower the release bar: critical safety, privacy, identity/isolation, and legal requirements remain blocking before promotion or user deployment.
+
+**Rationale:** among the currently inspected candidates, PsychAgent has the most direct source evidence for the target therapeutic role: multi-session counseling, therapy-school/skill selection, planning, longitudinal profile/session summaries, and handling resistance/avoidance/silence, together with a runnable research web surface recorded in the existing audit. OpenCouch has stronger documented product-runtime and safety surfaces, but its own product contract is emotional support/wellness and explicitly not therapy; that role mismatch is material. TherapistGPT has promising therapy/anamnesis flow, but its 2023 pin's initial static audit found serious security/credential and persistence gaps and no meaningful test suite. Its candidate classification remains pending.
+
+**Spike scope:** the exact pin's CLI/import smoke passed, but this was not an end-to-end counseling run; details are in `docs/evaluation/anna-psychagent-exact-pin-smoke-2026-10-26.md`. Next establish that the pin actually starts and completes its intended research counseling flow in an isolated environment with synthetic data. Then map existing capability to Anna and identify the smallest hardening/adaptation set. Reuse upstream evidence instead of repeating unchanged benchmarks. Test only material Atento deltas: safety/crisis boundary, privacy/session isolation, pt-BR transfer, and changes required to connect it to the separately selected NanoClaw runtime/Atento host. No user data or production credentials.
+
+**Stop / reconsider conditions:** stop or reconsider if the pinned project is not functionally runnable, core therapeutic behavior requires a near-greenfield rebuild, the measured hardening/adaptation burden is not defensible against alternatives, or terms prevent the intended adoption mode. Do not promote or deploy until safety, privacy, role-boundary, pt-BR, and legal requirements are addressed and evaluated. A blocker or unacceptable result returns the decision to `NOT_SELECTED` and reopens comparison.
+
+This decision does not claim PsychAgent is clinically effective, production-safe, legally cleared, or lower-cost. It is selected as the technical base for adaptation; the remaining acceptance criteria below govern qualification and promotion. If the pinned system is not reproducibly functional, hardening requires a near-greenfield rebuild, or terms block the intended adoption mode, revisit this decision.
 
 ## Current candidate-universe evidence
 
@@ -31,7 +56,7 @@ Post-reset re-enumeration is recorded in:
 
 `docs/evaluation/candidate-reenumeration-2026-09-29.md`
 
-This record expands/classifies the candidate universe but does not alter this ADR's `NOT_SELECTED` state or create a shortlist.
+This record expands/classifies the candidate universe but does not itself select a base or create a shortlist. The current scoped adaptation-base decision is recorded above.
 
 
 
@@ -39,11 +64,11 @@ Current equivalence/completeness audit:
 
 `docs/evaluation/anna-candidate-completeness-audit-2026-09-29.md`
 
-This audit partitions complete chassis from mechanism donors; it does not create a shortlist.
+This audit partitions complete chassis from mechanism donors; it does not create a shortlist. A later GitHub discovery screen found TherapistGPT at `c0c5ee8188c47b6206f58433aaf321a7c9617893`; it remains `UNCLASSIFIED_PENDING_AUDIT`, not a finalist or shortlist member. Details: `docs/evaluation/anna-open-source-discovery-screen-2026-10-26.md`.
 
 ## Decision question
 
-> Entre agentes terapêuticos/emocionais realmente comparáveis, qual sistema funcionando chega à Anna alvo com a menor mudança total, preservando a maior quantidade de capacidade útil já provada?
+> Entre sistemas terapêuticos realmente comparáveis, qual sistema funcional chega ao papel-alvo de terapeuta conversacional da Anna com a menor mudança total, preservando a maior quantidade de capacidade útil já provada?
 
 A decisão deve comparar:
 
@@ -314,26 +339,29 @@ A candidate with localized defects can remain preferable if those defects are ch
 
 ```yaml
 agent: ANNA
-role: EMOTIONAL_THERAPEUTIC_ASSISTANT
-decision: NOT_SELECTED
-shortlist: NOT_SELECTED
-winner: NOT_SELECTED
-adoption_mode: NOT_SELECTED
+role: CONVERSATIONAL_THERAPIST
+decision: SELECTED_FOR_ADAPTATION
+selected_adaptation_base: PsychAgent
+selected_pin: 469f45ef468b968b3fccd1936d7e6a0a574e4c5c
+adoption_mode: EXTERNAL_RESEARCH_CLONE
+product_qualification: PENDING
+code_copy_into_atento: BLOCKED_PENDING_TERMS_REVIEW
+production_promotion: NOT_AUTHORIZED
 candidate_enumeration_complete: false
 preserve_existing_measurements: true
 reuse_existing_evidence: true
-next_step: enumerate_and_reclassify_comparable_therapeutic_agent_chassis
+next_step: run_synthetic_psychagent_end_to_end_then_harden
 ```
 
-## Acceptance criteria for a future decision
+## Acceptance criteria for product qualification and promotion
 
-This ADR may leave `DECISION_RESET` only after:
+The adaptation base is selected, but it cannot be promoted or treated as product-ready until:
 
-- [ ] the candidate universe has been re-enumerated;
-- [ ] complete chassis candidates are separated from donors/models/benchmarks;
-- [ ] each finalist is pinned by repo + SHA/version;
+- [ ] the selected exact pin runs the intended counseling flow end-to-end in a reproducible, isolated environment;
+- [ ] the selected base's capability and material adaptation gaps are mapped against Anna's contract; OpenCouch remains the reserve comparator for the role/runtime trade-off;
+- [ ] the selected pin and any comparison candidate are pinned by repo + SHA/version;
 - [ ] existing evidence has been reconciled without duplicate testing;
-- [ ] runtime completeness is established for each finalist or absence is explicit;
+- [ ] runtime completeness and known omissions are explicit;
 - [ ] material Anna-specific deltas are tested;
 - [ ] adaptation/change-surface is measured;
 - [ ] safety/privacy/isolation blockers are characterized;

@@ -35,8 +35,8 @@ Permanece a fonte de verdade para Project Points e evidência de progresso, mas 
 ### ADR-000 / ADR-001 / ADR-002 — reabertas
 Preservam evidência e histórico, mas não possuem autoridade para selecionar chassis, shortlist, ordem de execução ou topologia enquanto estiverem marcadas `DECISION_RESET`.
 
-### ADR-ANNA-001 — seleção da base da Anna
-Fonte de verdade para o estado da decisão de chassis da Anna. Enquanto `DECISION_RESET`, nenhuma classificação histórica de PsychAgent, TherapyMind, PsyChat ou TheraMind constitui shortlist ou vencedor.
+### ADR-ANNA-001 — base de adaptação da Anna
+Fonte de verdade para a decisão de base terapêutica da Anna. PsychAgent está selecionado como base técnica para adaptação; qualificação de produto, termos de adoção e promoção permanecem pendentes. O runtime comum NanoClaw não substitui essa base funcional.
 
 ### ADR-APOLLO-001 — seleção da base do Apollo
 Fonte de verdade para o estado da decisão de chassis do Apollo. Enquanto `DEFERRED`, não existe shortlist, candidato preferido nem pesquisa de base iniciada.

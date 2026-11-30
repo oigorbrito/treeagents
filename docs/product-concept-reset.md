@@ -27,7 +27,7 @@ A NAIA é a experiência principal e pode funcionar como porta de entrada do pro
 | Agente | Papel principal | Autoridade de domínio | Autoridade operacional padrão |
 |---|---|---|---|
 | **NAIA** | assistente pessoal executiva / secretária persistente | organização da vida pessoal, tarefas, comunicação, pesquisa e coordenação operacional | calendário, e-mail, mensagens, pesquisa geral, compras, browser/computer use, apps conectados, rotinas, automações e outros efeitos externos pessoais autorizados |
-| **Anna** | assistente emocional / terapêutica | conversa terapêutica, continuidade longitudinal, estratégia/intervenções, memória terapêutica, safety e acompanhamento emocional | apenas ferramentas necessárias ao próprio domínio; ações pessoais externas gerais não são herdadas da NAIA |
+| **Anna** | terapeuta conversacional | atuação terapêutica, continuidade longitudinal, estratégia/intervenções, memória terapêutica e safety | apenas ferramentas necessárias ao próprio domínio; ações pessoais externas gerais não são herdadas da NAIA |
 | **Apollo** | assistente de nutrição / fitness / personal trainer | treino, nutrição dentro do escopo definido, metas físicas, progresso, adaptação de plano e acompanhamento longitudinal do próprio domínio | ferramentas e integrações do domínio, como métricas/sensores quando autorizados; ações pessoais externas gerais não são herdadas da NAIA |
 
 ### NAIA — responsabilidade executiva
@@ -52,13 +52,13 @@ A NAIA **não** assume por padrão:
 - planejamento especializado de treino/nutrição do Apollo;
 - acesso à memória privada do Apollo.
 
-### Anna — responsabilidade terapêutica/emocional
+### Anna — terapeuta conversacional
 
-A Anna é a autoridade do domínio emocional/terapêutico.
+A Anna deve atuar como terapeuta; não é apenas uma assistente de apoio emocional nem um modo da NAIA. Este é o papel-alvo do produto, não uma afirmação de eficácia clínica demonstrada ou equivalência a uma profissional humana. Os limites de atuação e os requisitos de segurança devem ser definidos com evidência e validados antes de qualquer promoção.
 
 Inclui:
 
-- conversa de apoio emocional/terapêutico;
+- condução de interação terapêutica;
 - memória longitudinal do próprio domínio;
 - perfil e continuidade entre sessões;
 - planejamento/estratégia de acompanhamento;
@@ -200,17 +200,17 @@ A próxima pesquisa da NAIA não deve assumir que a lista atual de candidatos es
 
 Projetos já presentes no repositório, incluindo OpenClaw, só permanecem como finalistas se sua inclusão puder ser justificada pelo mesmo protocolo aplicado aos demais.
 
-## 4. Parte 2 — Anna: assistente emocional/terapêutica
+## 4. Parte 2 — Anna: terapeuta conversacional
 
-A **Anna** é um segundo agente distinto da NAIA.
+A **Anna** é um segundo agente distinto da NAIA e seu papel-alvo é atuar como terapeuta, não apenas como assistente de apoio emocional. Essa intenção de produto ainda exige definição de limites e validação; não é uma afirmação de eficácia clínica demonstrada.
 
-Seu domínio é apoio emocional/terapêutico.
+Seu domínio é a atuação terapêutica e o acompanhamento longitudinal.
 
 A Anna não deve ser tratada como "modo terapêutico" da NAIA nem como uma persona compartilhando a mesma autoridade.
 
-Sua implementação-base ainda não foi selecionada.
+PsychAgent foi selecionado como base técnica de adaptação da Anna pela ADR `docs/adr/ADR-ANNA-001-therapeutic-base-selection.md`. Isso não significa que esteja qualificado para produção; execução, hardening, termos de adoção e validação continuam pendentes.
 
-A estratégia é enumerar projetos terapêuticos maduros, privilegiando candidatos com:
+A estratégia é priorizar a capacidade terapêutica funcional já existente e endurecer o restante, medindo o custo real de adaptação. A pesquisa pode reabrir a decisão se os gates falharem ou a mudança se aproximar de greenfield.
 
 - execução funcional observável;
 - benchmarks ou avaliações publicadas;
@@ -394,7 +394,7 @@ O remoto atual contém vários projetos relacionados à Anna, mas **nenhum deles
 
 Até nova auditoria homogênea:
 
-- **PsychAgent** — `UNCLASSIFIED_PENDING_AUDIT`; evidência terapêutica já medida permanece válida.
+- **PsychAgent** — `THERAPEUTIC_BASE_CANDIDATE`; selecionado em 2026-10-26 como base técnica de adaptação pela ADR da Anna; qualificação de produto pendente. A evidência terapêutica anterior permanece válida.
 - **TherapyMind** (`zx070326-hash/TherapyMind`) — `UNCLASSIFIED_PENDING_AUDIT`; evidência já coletada permanece válida.
 - **PsyChat** — `UNCLASSIFIED_PENDING_AUDIT`; precisa ser classificado como chassis completo ou donor de componentes com base em auditoria, não no label histórico.
 - **TheraMind** (`Emo-gml/TheraMind`) — `UNCLASSIFIED_PENDING_AUDIT`; a interpretação histórica como donor de mecanismo é preservada apenas como evidência anterior.
@@ -431,7 +431,7 @@ Até a reconciliação terminar:
 - decomposições antigas não devem ser mantidas apenas por inércia;
 - OpenClaw/OpenMausBot/outros candidatos da NAIA precisam de origem e critérios comparáveis;
 - candidatos terapêuticos precisam ser separados de donors, modelos e benchmarks;
-- nenhuma base está selecionada para NAIA ou Anna;
+- a base da NAIA não está selecionada; PsychAgent foi selecionado como base técnica de adaptação da Anna, com qualificação pendente conforme a ADR específica;
 - Apollo permanece adiado.
 
 ```text
@@ -443,8 +443,11 @@ OPENMAUSBOT = INITIAL_ANCHOR_CANDIDATE
 NAIA_BASE_WINNER = NOT_SELECTED
 
 AGENT_2 = ANNA
-ROLE_2 = EMOTIONAL_THERAPEUTIC_ASSISTANT
-ANNA_BASE_WINNER = NOT_SELECTED
+ROLE_2 = CONVERSATIONAL_THERAPIST
+ANNA_ADAPTATION_BASE = PSYCHAGENT
+ANNA_BASE_SELECTION_SCOPE = ADAPTATION_ONLY
+ANNA_PRODUCT_QUALIFICATION = PENDING
+ANNA_PRODUCT_QUALIFIED_BASE = NOT_SELECTED
 
 AGENT_3 = APOLLO
 ROLE_3 = NUTRITION_FITNESS_ASSISTANT

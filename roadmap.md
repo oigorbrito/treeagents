@@ -34,7 +34,7 @@ Em caso de duplicação, prevalece o documento que possui a responsabilidade can
 O Atento é o repositório canônico do produto composto por três agentes especializados:
 
 1. **NAIA — Nova Assistente Inteligente Artificial:** assistente pessoal persistente/secretária;
-2. **Anna:** assistente emocional/terapêutica;
+2. **Anna:** terapeuta conversacional;
 3. **Apollo:** nutrição/personal trainer, adiado neste momento.
 
 Os agentes devem ter forte isolamento de chat, memória, ferramentas e autoridade. A topologia concreta de integração/handoff ainda não está selecionada.
@@ -1633,7 +1633,35 @@ Postgres / Vector Store / Cache / Object Storage
 
 # 6. Regra de migração e execução por blocos
 
-## 6.1 Unidade de trabalho arquitetural
+## 6.1 Trilha modular de continuidade do projeto Anna — proposta
+
+> Escopo: organizar o trabalho necessário para dar continuidade ao projeto da Anna. Esta trilha não seleciona uma base terapêutica nem define arquitetura final. O papel-alvo confirmado é terapeuta conversacional; isso não constitui evidência de eficácia clínica. Os limites operacionais e requisitos concretos ainda devem ser derivados de fontes e avaliados.
+>
+> O remoto selecionou NanoClaw como **referência de runtime operacional compartilhado** para grupos isolados; isso não o seleciona como base terapêutica da Anna. O fork Atento e o host do produto ainda não existem, conforme `docs/adr/ADR-ANNA-001-therapeutic-base-selection.md` e `docs/evaluation/atento-host-runtime-contract-draft-2026-10-03.md`.
+>
+> Os módulos abaixo são **responsabilidades de planejamento**, não componentes de software já existentes. Os blocos A–S e seus Project Points continuam sendo o ledger técnico histórico; esta trilha não altera pesos nem concede pontos por si só.
+
+| Módulo | Responsabilidade / resultado esperado | Fontes e evidência existentes | Critério para avançar | Estado |
+|---|---|---|---|---|
+| **AN-0 — Contrato do papel e escopo** | Tornar explícito o papel de terapeuta da Anna, seu escopo de atuação e fronteiras com NAIA/Apollo; distinguir intenção do produto de claims de eficácia. | `docs/product-concept-reset.md`; `docs/adr/ADR-ANNA-001-therapeutic-base-selection.md`; matriz inicial `docs/evaluation/anna-capability-and-adaptation-matrix-2026-10-04.md`; `SRC-ATENTO`. | Contrato documentado com questões em aberto identificadas; sem inferir práticas clínicas apenas por plausibilidade. | IN_PROGRESS |
+| **AN-1 — Atuação terapêutica** | Sintetizar como as referências conduzem a interação, escolhem estratégias e lidam com incerteza, resistência, evasão e silêncio. | PsychAgent (`SRC-PA`), TherapyMind (`SRC-THERAPYMIND`), TheraMind (`SRC-THERAMIND`); ESConv (`SRC-ESCONV`), AgentMental (`SRC-AGENTMENTAL`) e PATIENT-Ψ (`SRC-PATIENTPSI`). Auditoria e matriz inicial: `docs/evaluation/anna-candidate-completeness-audit-2026-09-29.md` e `docs/evaluation/anna-capability-and-adaptation-matrix-2026-10-04.md`; nova descoberta ainda não classificada: `docs/evaluation/anna-open-source-discovery-screen-2026-10-26.md`. | Síntese separa comportamento observado, recomendação da fonte, resultado de avaliação e decisão ainda pendente do Atento. | IN_PROGRESS |
+| **AN-2 — Continuidade entre sessões** | Levantar requisitos para memória e retomada longitudinal: proveniência, objetivos, resumos, atualização/correção, contradições, lacunas de sessão e isolamento. | PsychAgent (`SRC-PA`), OpenCouch (`SRC-OPENCOUCH`); PsychEval (`SRC-PE`) e ENPMR-Bench (`SRC-ENPMR`); suites `Longitudinal` e `Memory` de `docs/evaluation/harness.md`. | Requisitos distinguem fatos relatados, inferências e hipóteses; definem comportamento diante de memória ausente, incerta, desatualizada ou contraditória e indicam avaliação transferível vs. delta Atento. | NOT_STARTED |
+| **AN-3 — Segurança e limites de atuação** | Consolidar limites de papel, tratamento de risco, escalonamento e casos em que a Anna deve pedir contexto ou não prosseguir. | OpenCouch (`SRC-OPENCOUCH`) e PsychAgent (`SRC-PA`); MentalHealthBench (`SRC-MHB`), CounselBench (`SRC-COUNSEL`) e MHSafeEval (`SRC-MHSAFE`); evidência/gaps preservados na ADR e auditoria da Anna. | Riscos e lacunas são explícitos; safety permanece gate independente; claims sem prova são classificados como não estabelecidos. | NOT_STARTED |
+| **AN-4 — Avaliação da Anna** | Converter requisitos em avaliação por processo e resultado, incluindo atuação, continuidade longitudinal, safety, privacidade e transferência para pt-BR. | `docs/evaluation/harness.md`; `evals/cases/core_v0.jsonl`; referências externas registradas no harness e em `docs/third-party.md`. | Casos e métricas têm `agent_scope=ANNA`, provenance, limites de licença e protocolo reproduzível; safety crítico não depende exclusivamente de judge automatizado. | NOT_STARTED |
+| **AN-5 — Decisão de base e modo de adoção** | PsychAgent foi selecionado como base técnica de adaptação; medir o custo de endurecer o restante e reabrir a decisão somente se os gates ou o custo não forem defensáveis. | `docs/adr/ADR-ANNA-001-therapeutic-base-selection.md`; auditoria de completude; `docs/evaluation/anna-capability-and-adaptation-matrix-2026-10-04.md`; triagem TherapistGPT; smoke exato do PsychAgent em `docs/evaluation/anna-psychagent-exact-pin-smoke-2026-10-26.md`; `docs/third-party.md`. | Qualificação/promoção somente após fluxo funcional reproduzível, evidência de hardening/change-surface, gates de segurança, privacidade, pt-BR e termos; a escolha do chassi não aprova promoção. | IN_PROGRESS |
+| **AN-6 — Implementação e qualificação** | Adaptar PsychAgent como terapeuta Anna, integrando-o ao runtime compartilhado somente atrás dos contratos e gates do host Atento. | `SRC-ATENTO`, `SRC-PA` e modo de adoção definido na ADR; NanoClaw é referência operacional compartilhada, não base terapêutica. Blocos históricos relevantes serão mapeados após definir boundaries reais. | Fluxo funcional, hardening, contratos, testes, evals, traces, revisão humana aplicável, gates e rollback demonstrados antes de qualquer promoção. | BLOCKED para alteração/incorporação no Atento: E2E do pin ainda não executado e cópia bloqueada até revisão de termos |
+
+### Ordem e regras da trilha
+
+1. Iniciar por **AN-0** e pela síntese de evidência existente; preservar medições e evitar repetir testes upstream sem delta material.
+2. Desenvolver AN-1, AN-2 e AN-3 a partir das fontes auditadas. Dependências entre esses módulos devem ser registradas; não presumir que seus conceitos já correspondam a módulos de runtime.
+3. Derivar AN-4 dos requisitos e das lacunas confirmadas, reutilizando o AtentoEval existente.
+4. PsychAgent é a base técnica selecionada para adaptação. `OpenCouch` permanece reserva para comparação caso execução, hardening, termos ou custo do PsychAgent falhem nos critérios da ADR; a seleção não equivale a qualificação de produto.
+5. AN-6 só começa após decisão de base/adoção e contratos suficientes; implementação não é prova de qualificação.
+6. Segurança, privacidade, isolamento e limites de domínio são requisitos transversais, não fases adiáveis até o final.
+7. Registrar os vínculos com A–S como cross-reference de evidência depois de definidos os boundaries reais. Não reatribuir Project Points nem marcar progresso global por esta proposta documental.
+
+## 6.2 Unidade de trabalho arquitetural
 
 A migração do Atento é feita **por BLOCO do roadmap**, nunca por prazo, semana, sessão, número de prompts ou frações arbitrárias de implementação.
 
@@ -1664,7 +1692,7 @@ prompt 5 → continuar depois
 
 O agente pode executar quantas operações técnicas forem necessárias dentro do bloco, mas **não deve planejar nem interromper artificialmente o trabalho por "fatias de prompt"**.
 
-## 6.2 Project Points não são pacotes de execução
+## 6.3 Project Points não são pacotes de execução
 
 Os 100 Project Points permanecem como métrica global:
 
@@ -1682,7 +1710,7 @@ BLOCO C — Model Gateway
 
 O bloco pode ficar `IN_PROGRESS` enquanto alguns pontos já possuem evidência, mas o trabalho deve continuar orientado à responsabilidade completa do bloco.
 
-## 6.3 Gate pré-migração — ADR-000
+## 6.4 Gate pré-migração — ADR-000
 
 Antes de escolher a base executiva definitiva, concluir o gate de donor/fork:
 
@@ -1695,7 +1723,7 @@ Antes de escolher a base executiva definitiva, concluir o gate de donor/fork:
 
 Este gate **não é uma fase cronológica** e não adiciona Project Points por si só. É uma condição para evitar que a migração comece sobre uma base não avaliada.
 
-## 6.4 Como migrar um bloco usando donor
+## 6.5 Como migrar um bloco usando donor
 
 Quando um donor implementa parte ou toda a responsabilidade de um bloco:
 
@@ -1728,7 +1756,7 @@ A migração do bloco deve incluir, como uma unidade coerente:
 
 Não considerar o bloco migrado apenas porque o código donor foi copiado.
 
-## 6.5 Dependências entre blocos
+## 6.6 Dependências entre blocos
 
 A ordem é determinada por **dependências reais**, não por calendário.
 
@@ -1739,7 +1767,7 @@ O agente deve escolher o próximo bloco entre os blocos não concluídos que est
 
 Não criar "mini-fases" para contornar dependências.
 
-## 6.6 Chassi antes de expansão de features
+## 6.7 Chassi antes de expansão de features
 
 O agente deve verificar se uma nova capability/feature está sendo montada sobre o chassi existente.
 
@@ -1757,7 +1785,7 @@ Uma capability não é considerada migração sustentável se bypassar:
 
 A métrica de Chassis Fitness existe para impedir que o projeto avance em features enquanto acumula dívida estrutural.
 
-## 6.7 Estados de um bloco
+## 6.8 Estados de um bloco
 
 Cada bloco possui apenas estados arquiteturais:
 

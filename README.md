@@ -1,8 +1,8 @@
 # Atento
 
-Atento é o repositório canônico de um produto com três agentes especializados: **NAIA** (assistente pessoal persistente), **Anna** (assistente emocional/terapêutica) e **Apollo** (nutrição/fitness, atualmente adiado).
+Atento é o repositório canônico de um produto com três agentes especializados: **NAIA** (assistente pessoal persistente), **Anna** (terapeuta conversacional) e **Apollo** (nutrição/fitness, atualmente adiado).
 
-> **Maturidade atual:** NanoClaw foi escolhido como runtime comum de referência, com grupos isolados por agente. As bases funcionais da NAIA e da Anna seguem sem seleção; Apollo segue adiado. O host do produto não foi implementado e produção não está aprovada.
+> **Maturidade atual:** NanoClaw foi escolhido como runtime comum de referência. PsychAgent foi selecionado como base técnica de adaptação da Anna; o CLI do pin passou por smoke de importação, mas o fluxo terapêutico end-to-end e o hardening ainda não foram qualificados. A base funcional da NAIA não foi selecionada; Apollo segue adiado. O host do produto não foi implementado e produção não está aprovada.
 
 ## Alinhamento conceitual em reconstrução
 
@@ -19,7 +19,7 @@ O projeto está reconciliando sua definição em três agentes: **NAIA** (assist
 - **Decisão fork vs greenfield:** [docs/adr/ADR-000-fork-vs-greenfield.md](docs/adr/ADR-000-fork-vs-greenfield.md)
 - **Composição dos agentes / isolamento (reaberta):** [docs/adr/ADR-001-naya-product-composition.md](docs/adr/ADR-001-naya-product-composition.md)
 - **Seleção da base da NAIA (decision reset):** [docs/adr/ADR-002-assistant-base-selection.md](docs/adr/ADR-002-assistant-base-selection.md)
-- **Seleção da base da Anna (decision reset):** [docs/adr/ADR-ANNA-001-therapeutic-base-selection.md](docs/adr/ADR-ANNA-001-therapeutic-base-selection.md)
+- **Base de adaptação da Anna (qualificação pendente):** [docs/adr/ADR-ANNA-001-therapeutic-base-selection.md](docs/adr/ADR-ANNA-001-therapeutic-base-selection.md)
 - **Seleção da base do Apollo (deferred):** [docs/adr/ADR-APOLLO-001-fitness-nutrition-base-selection.md](docs/adr/ADR-APOLLO-001-fitness-nutrition-base-selection.md)
 - **Evaluation harness:** [docs/evaluation/harness.md](docs/evaluation/harness.md)
 - **Provenance e licenças externas:** [docs/third-party.md](docs/third-party.md)
@@ -49,7 +49,7 @@ Mudanças que não conseguem percorrer essa cadeia ainda não são consideradas 
 
 ## Próximo gate
 
-A direção de runtime comum está selecionada: NanoClaw, distribuído como um único fork mantido pelo Atento e executado em grupos isolados por agente. Isso não seleciona as bases funcionais da NAIA ou da Anna; a pesquisa funcional do Apollo continua adiada. O próximo gate é implementar o host Atento, fechar identidade e ciclo de vida, aprovar RTO/RPO e executar a qualificação do sistema completo. A direção não aprova produção.
+A direção de runtime comum está selecionada: NanoClaw, distribuído como um único fork mantido pelo Atento e executado em grupos isolados por agente. Para a Anna, PsychAgent foi selecionado como base técnica de adaptação; o CLI do pin passou por smoke de importação, mas o fluxo terapêutico end-to-end ainda não foi executado e o hardening/qualificação está pendente. A base funcional da NAIA segue em aberto; Apollo continua adiado. O host Atento, identidade, ciclo de vida e RTO/RPO também permanecem pendentes. Nenhuma dessas decisões aprova produção.
 
 ## Aviso de escopo
 

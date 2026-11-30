@@ -25,7 +25,7 @@ O Atento está atualmente em **modo de pesquisa/estudo**. A política interna pe
 
 | ID | Projeto | Repo / fonte | Commit / versão | Termos conhecidos | Status inicial | Uso pretendido |
 |---|---|---|---|---|---|---|
-| SRC-PA | PsychAgent (Anna research; selection reset) | https://github.com/ECNU-ICALK/PsychAgent | `469f45ef468b968b3fccd1936d7e6a0a574e4c5c` | licença de repo não detectada na revisão | EXTERNAL_RESEARCH_CLONE | memória, skills, multi-session, reward rollout |
+| SRC-PA | PsychAgent (Anna adaptation base selected; qualification pending) | https://github.com/ECNU-ICALK/PsychAgent | `469f45ef468b968b3fccd1936d7e6a0a574e4c5c` | licença de repo não detectada na revisão | EXTERNAL_RESEARCH_CLONE | base técnica de adaptação da Anna: aconselhamento multi-sessão, memória, planejamento, skills; CLI/import smoke `PASS`, E2E pendente (`docs/evaluation/anna-psychagent-exact-pin-smoke-2026-10-26.md`); não promovido; termos pendentes |
 | SRC-PSYCHAT | PsyChat (Anna research; selection reset) | https://github.com/wink-wink-wink555/PsyChat | `5bf6f806e0f30e45b4e1dd72282fd6afd83b66f4` | MIT | FULL_DONOR_CANDIDATE | Agentic RAG, query rewrite, context expansion, runtime donor |
 | SRC-THERAPYMIND | TherapyMind (Anna research; selection reset) | https://github.com/zx070326-hash/TherapyMind | `bfed3f5be61bab262bb00a0f3cc9718c4a965243` | MIT + notice contextual | FULL_DONOR_CANDIDATE | prompts modulares, safety patterns, grey-zone tests |
 | SRC-PE | PsychEval | https://aclanthology.org/2026.findings-acl.1115/ | release oficial | verificar assets específicos ao integrar | REFERENCE_ONLY | multi-session benchmark |
@@ -88,6 +88,7 @@ These entries support the post-reset NAIA/Anna universe rebuild. Presence here i
 | SRC-OPENCOUCH | ANNA | OpenCouch | https://github.com/whanyu1212/OpenCouch | `ac5af6ee4c9a06b4050c5a912439f343ade2c35c` | AGPL-3.0 | therapeutic/emotional-support base candidate pending domain-fit and product-maturity audit |
 | SRC-INNERDIALOGUE | ANNA | Inner Dialogue | https://github.com/ataglianetti/inner-dialogue | `ffc9e8f78d0f15a8d720436f92fb6e0887fe7461` | MIT (verified from repository LICENSE) | unclassified pending audit: complete chassis vs tooling/mechanism package |
 | SRC-THERAPIST-REFLECT | ANNA | therapist | https://github.com/matteodante/therapist | `dd9848fe9662ee6ea7f44f1795fe1d6b8114a47d` | AGPL-3.0 | domain-adjacent mechanism donor; project explicitly scopes itself to self-reflection / not therapy |
+| SRC-THERAPISTGPT | ANNA | TherapistGPT | https://github.com/nizarmichaud/TherapistGPT | `c0c5ee8188c47b6206f58433aaf321a7c9617893` | MIT (LICENSE verified at pin) | `UNCLASSIFIED_PENDING_AUDIT`; research web runtime, therapy flow/anamnesis; static security/provider/memory gaps recorded in `docs/evaluation/anna-open-source-discovery-screen-2026-10-26.md` |
 
 Current-head repins for existing candidate evidence:
 
